@@ -25,9 +25,7 @@
             <i class="fas fa-hard-hat me-2"></i> Kemanyanki Admin
         </a>
         <div class="ms-auto d-flex align-items-center gap-3">
-            <span class="navbar-text small d-none d-md-inline">
-                <i class="fas fa-user-circle me-1"></i> {{ auth()->user()->name ?? 'Guest' }}
-            </span>
+            <a href="{{ route('admin.profile.edit') }}" class="navbar-text small d-none d-md-inline text-decoration-none text-white"><i class="fas fa-user-circle me-1"></i> {{ auth()->user()->name ?? 'Guest' }}</a>
             <form method="POST" action="{{ route('admin.logout') }}" class="d-inline">
                 @csrf
                 <button type="submit" class="btn btn-sm btn-outline-light">

@@ -16,8 +16,8 @@ return new class extends Migration {
             $table->string('seo_title')->nullable();
             $table->text('seo_description')->nullable();
             $table->timestamps();
-            $table->unique(['quality_assurance_id', 'language_code']);
-            $table->unique(['language_code', 'slug']);
+            $table->unique(['quality_assurance_id', 'language_code'], 'qat_qa_lang_unique');
+            $table->unique(['language_code', 'slug'], 'qat_lang_slug_unique');
         });
     }
     public function down(): void { Schema::dropIfExists('quality_assurance_translations'); }

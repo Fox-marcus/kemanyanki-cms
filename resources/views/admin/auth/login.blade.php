@@ -81,7 +81,7 @@
         </form>
 
         <div class="text-center mt-3">
-            <small class="text-muted">Password reset coming in Phase 3.2</small>
+            <a href="{{ route('admin.password.request') }}" class="text-decoration-none small"><i class="fas fa-key me-1"></i> Forgot your password?</a>
         </div>
     </div>
 </body>

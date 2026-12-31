@@ -48,6 +48,18 @@ class LoginController extends Controller
         }
 
         RateLimiter::clear($key);
+
+        // 2FA check — if enabled, log out and go to challenge
+        if ($user->two_factor_confirmed_at) {
+            Auth::logout();
+            session([
+                '2fa:user_id' => $user->id,
+                '2fa:remember' => $remember,
+            ]);
+            return redirect()->route('admin.2fa.challenge');
+        }
+
+        // No 2FA — complete login
         $request->session()->regenerate();
 
         $user->forceFill([

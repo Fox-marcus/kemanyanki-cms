@@ -118,4 +118,20 @@
             </div>
         </div>
     </div>
+
+    <div class="card mt-4">
+        <div class="card-body d-flex align-items-center justify-content-between">
+            <div>
+                <h6 class="mb-1"><i class="fas fa-shield-halved me-1"></i> Two-Factor Authentication</h6>
+                <p class="mb-0 small text-muted">
+                    Status: <span class="badge bg-{{ $user->two_factor_confirmed_at ? 'success' : 'secondary' }}">
+                        {{ $user->two_factor_confirmed_at ? 'Enabled' : 'Disabled' }}
+                    </span>
+                </p>
+            </div>
+            <a href="{{ route('admin.2fa.index') }}" class="btn btn-sm btn-outline-primary">
+                Manage 2FA
+            </a>
+        </div>
+    </div>
 @endsection
